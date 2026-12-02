@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-init — PID 1 service orchestration.
 //!
 //! Two layers, mirroring systemd + sysvinit:
