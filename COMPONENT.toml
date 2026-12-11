@@ -1,0 +1,4 @@
+[component]
+name="SigmaOS-init"
+tier=1
+language="rust"
