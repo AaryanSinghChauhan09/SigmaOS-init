@@ -1,0 +1,21 @@
+# SigmaOS-init — Status, Connections & AI Agent Rules
+
+> **Last Inspected:** 2026-12-17 · **License:** `GPL-3.0-or-later` · **Maturity:** `Unspecified`
+
+## 1. Current Working Status
+
+- **Description:** SigmaOS-init — SigmaOS component
+- **Category / Domain:** `system` (Init System & Service Supervision)
+- **Primary Language:** `Rust` · **Source Files:** 1 (55 non-empty LOC) · **Dedicated Test Files:** 0
+- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
+
+## 2. Connections
+
+- **Provides:** None declared
+- **Depends On:** None declared
+
+## 3. AI Agent Rules & Competitor Parity
+
+- Read `.agents/skills/sigmaos-init-maintenance/SKILL.md` before making changes.
+- **Comparable Open-Source OS Benchmarks:** systemd unit/socket activation, OpenRC dependency graphs, runit/s6 lightweight supervision, FreeBSD rc.d.
+- Follow SigmaOS engineering standards: no stubs, SigmaOS identity only, single `main` branch, zero hardcoded secrets, AAA + FIRST tests.
