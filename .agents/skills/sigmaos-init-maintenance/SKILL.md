@@ -1,6 +1,6 @@
 ---
 name: sigmaos-init-maintenance
-description: Maintain SigmaOS-init (system): Maintain SigmaOS-init implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-init (system): Maintain SigmaOS-init implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-init Maintenance & Parity Skill
