@@ -1,4 +1,5 @@
 [component]
 name="SigmaOS-init"
+description = "Init-system detector and unified service-command adapter for SigmaOS"
 tier=1
 language="rust"
