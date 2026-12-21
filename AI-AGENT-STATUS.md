@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-init
 - **Description:** Init-system detector and unified service-command adapter for SigmaOS
-- **Implementation:** Rust crate — 1 source file(s), ~120 LOC
+- **Implementation:** Rust — 2 source file(s), ~184 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
