@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 1 source file(s), ~120 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(readme): document init detection + service-cmd adapter (2026-12-20)
+- **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
