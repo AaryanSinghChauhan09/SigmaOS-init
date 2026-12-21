@@ -1,6 +1,6 @@
 # SigmaOS-init Component Wiki
 
-SigmaOS SigmaOS-init component
+Init-system detector and unified service-command adapter for SigmaOS
 
 ## Overview
 
