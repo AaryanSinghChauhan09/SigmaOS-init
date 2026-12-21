@@ -1,6 +1,6 @@
 # SigmaOS-init — Status, Connections & AI Agent Rules
 
-> **Last Inspected:** 2026-12-17 · **License:** `GPL-3.0-or-later` · **Maturity:** `Unspecified`
+> **Last Inspected:** 2026-12-17 · **License:** `GPL-3.0-or-later` · **Maturity:** `Alpha`
 
 ## 1. Current Working Status
 
@@ -19,3 +19,14 @@
 - Read `.agents/skills/sigmaos-init-maintenance/SKILL.md` before making changes.
 - **Comparable Open-Source OS Benchmarks:** systemd unit/socket activation, OpenRC dependency graphs, runit/s6 lightweight supervision, FreeBSD rc.d.
 - Follow SigmaOS engineering standards: no stubs, SigmaOS identity only, single `main` branch, zero hardcoded secrets, AAA + FIRST tests.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Alpha`
+- **Test evidence:** cargo test
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
