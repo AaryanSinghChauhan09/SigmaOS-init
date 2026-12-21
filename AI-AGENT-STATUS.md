@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-init
-- **Description:** (no description)
+- **Description:** Init-system detector and unified service-command adapter for SigmaOS
 - **Implementation:** Rust crate — 1 source file(s), ~120 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: normalize AGENTS.md title to repo name (2026-12-20)
+- **Last commit:** docs(readme): document init detection + service-cmd adapter (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
