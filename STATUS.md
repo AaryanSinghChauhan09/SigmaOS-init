@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS-init — SigmaOS component
+- **Description:** Init-system detector and unified service-command adapter for SigmaOS
 - **Category / Domain:** `system` (Init System & Service Supervision)
 - **Primary Language:** `Rust` · **Source Files:** 1 (55 non-empty LOC) · **Dedicated Test Files:** 0
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
