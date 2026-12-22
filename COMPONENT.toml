@@ -4,6 +4,10 @@ description = "Init-system detector and unified service-command adapter for Sigm
 tier=1
 language="rust"
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "Alpha"
 test_evidence = "cargo test"
