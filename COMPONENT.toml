@@ -1,6 +1,7 @@
 [component]
 name="SigmaOS-init"
 description = "Init-system detector and unified service-command adapter for SigmaOS"
+license = "GPL-3.0-or-later"
 tier=1
 language="rust"
 
