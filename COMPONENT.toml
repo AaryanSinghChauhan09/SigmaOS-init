@@ -11,4 +11,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Alpha"
-test_evidence = "cargo test"
+test_evidence = "cargo test: 8 unit + 1 integration tests incl. sysvinit backend detection/commands, all-backend coverage, bad-input rejection; clippy/fmt clean"

@@ -13,11 +13,12 @@ commands:\n\
   list-backends                             list supported swappable init backends\n\
   service-cmd <backend> <action> <service>  print backend-specific service command";
 
-const BACKENDS: &[&str] = &["systemd", "openrc", "runit", "s6"];
+const BACKENDS: &[&str] = &["systemd", "sysvinit", "openrc", "runit", "s6"];
 
 fn detect_init_from(
     proc1_comm: &str,
     run_systemd: bool,
+    run_sysvinit: bool,
     run_openrc: bool,
     run_runit: bool,
     run_s6: bool,
@@ -25,6 +26,8 @@ fn detect_init_from(
     let comm = proc1_comm.trim();
     if comm == "systemd" || run_systemd {
         "systemd"
+    } else if comm == "init" || run_sysvinit {
+        "sysvinit"
     } else if comm == "openrc-init" || run_openrc {
         "openrc"
     } else if comm == "runit" || comm == "runsvdir" || run_runit {
@@ -41,9 +44,14 @@ fn service_command(backend: &str, action: &str, service: &str) -> Result<String,
         return Err(format!("invalid service name '{service}'"));
     }
     match (backend, action) {
-        ("systemd", "start" | "stop" | "restart" | "status" | "enable" | "disable") => {
+        ("systemd", "start" | "stop" | "restart" | "reload" | "status" | "enable" | "disable") => {
             Ok(format!("systemctl {action} {service}"))
         }
+        ("sysvinit", "start" | "stop" | "restart" | "reload" | "status") => {
+            Ok(format!("service {service} {action}"))
+        }
+        ("sysvinit", "enable") => Ok(format!("update-rc.d {service} enable")),
+        ("sysvinit", "disable") => Ok(format!("update-rc.d {service} disable")),
         ("openrc", "start" | "stop" | "restart" | "status") => {
             Ok(format!("rc-service {service} {action}"))
         }
@@ -88,6 +96,7 @@ fn main() -> ExitCode {
             let backend = detect_init_from(
                 &comm,
                 Path::new("/run/systemd/system").exists(),
+                Path::new("/etc/init.d").is_dir(),
                 Path::new("/run/openrc").exists(),
                 Path::new("/run/runit").exists(),
                 Path::new("/run/service").exists(),
@@ -116,5 +125,107 @@ fn main() -> ExitCode {
             eprintln!("{USAGE}");
             ExitCode::from(2)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn detect_systemd_comm_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(
+            detect_init_from("systemd", false, false, false, false, false),
+            "systemd"
+        );
+    }
+
+    #[test]
+    fn detect_sysvinit_comm_and_marker_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(
+            detect_init_from("init", false, false, false, false, false),
+            "sysvinit"
+        );
+        assert_eq!(
+            detect_init_from("custom", false, true, false, false, false),
+            "sysvinit"
+        );
+    }
+
+    #[test]
+    fn detect_openrc_runit_s6_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(
+            detect_init_from("openrc-init", false, false, false, false, false),
+            "openrc"
+        );
+        assert_eq!(
+            detect_init_from("runsvdir", false, false, false, false, false),
+            "runit"
+        );
+        assert_eq!(
+            detect_init_from("s6-svscan", false, false, false, false, false),
+            "s6"
+        );
+    }
+
+    #[test]
+    fn detect_unknown_fallback_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(
+            detect_init_from("myinit", false, false, false, false, false),
+            "unknown"
+        );
+    }
+
+    #[test]
+    fn service_cmd_sysvinit_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(
+            service_command("sysvinit", "start", "cron").unwrap(),
+            "service cron start"
+        );
+        assert_eq!(
+            service_command("sysvinit", "restart", "cron").unwrap(),
+            "service cron restart"
+        );
+        assert_eq!(
+            service_command("sysvinit", "enable", "cron").unwrap(),
+            "update-rc.d cron enable"
+        );
+        assert_eq!(
+            service_command("sysvinit", "disable", "cron").unwrap(),
+            "update-rc.d cron disable"
+        );
+    }
+
+    #[test]
+    fn service_cmd_existing_backends_unchanged_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(
+            service_command("systemd", "enable", "cron").unwrap(),
+            "systemctl enable cron"
+        );
+        assert_eq!(
+            service_command("runit", "stop", "cron").unwrap(),
+            "sv down cron"
+        );
+    }
+
+    #[test]
+    fn service_cmd_rejects_bad_input_aaa() {
+        // Arrange / Act / Assert
+        assert!(service_command("sysvinit", "start", "bad name").is_err());
+        assert!(service_command("sysvinit", "frobnicate", "cron").is_err());
+        assert!(service_command("upstart", "start", "cron").is_err());
+    }
+
+    #[test]
+    fn list_backends_includes_sysvinit_aaa() {
+        // Arrange / Act / Assert
+        assert!(BACKENDS.contains(&"sysvinit"));
+        assert_eq!(BACKENDS.len(), 5);
     }
 }
