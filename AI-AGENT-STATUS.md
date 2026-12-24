@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-init
 - **Description:** Init-system detector and unified service-command adapter for SigmaOS
-- **Implementation:** Rust — 2 source file(s), ~184 LOC + 1 shell script(s), ~78 LOC
-- **Language:** rust · **Maturity:** Alpha
+- **Implementation:** Rust — 2 source file(s), ~295 LOC + 1 shell script(s), ~78 LOC
+- **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(readme): add missing Depends-on section for contract dependencies (2026-12-23)
+- **Last commit:** Promote to Beta: CI-validated implementation and tests (2026-12-24)
 - **Working tree:** clean
 
 ## Connection status
@@ -25,8 +25,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `Alpha`
-- **Test evidence:** cargo test
+- **Declared maturity:** `Beta`
+- **Test evidence:** cargo test: 8 unit + 1 integration tests incl. sysvinit/systemd/openrc/runit/s6 detection and command mapping; CI green (run 51562324581); clippy/fmt clean
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
