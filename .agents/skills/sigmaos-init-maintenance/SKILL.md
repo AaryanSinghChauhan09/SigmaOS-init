@@ -45,7 +45,14 @@ Use this skill whenever modifying `SigmaOS-init` code, tests, manifests, or docu
 ### 3.2 Component-Specific Rules
 
 ### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
+- **Suite Pinning & `deb822`:** Pin named suites (`trixie`, never floating `stable`) and use `.sources` with `signed-by=` keyrings (never `apt-key`).
+- **QA & Reproducibility:** Pass `lintian`, `piuparts`, and `autopkgtest` checks; honour `SOURCE_DATE_EPOCH`; validate `.deb`/`ar`/`tar` paths against traversal.
+- **Atomic State:** Use temp file + `fsync` + `rename` with RAII rollback on package database mutations.
+
+### SigmaOS & Debian Engineering Principles
+- **Architecture & Design:** SOLID (SRP, OCP, LSP, ISP, DIP), GRASP, Separation of Mechanism & Policy, Law of Demeter, CQS/CQRS, Composition over Inheritance, Gall's Law, Power of Ten, Deutsch Limit, and Rule of Three.
+- **Code Quality & Safety:** `#![forbid(unsafe_code)]`, `#![deny(clippy::all)]`, DRY/KISS/YAGNI, Boy Scout Rule, Zero-Copy where practical, Fail-Fast errors, Secure Defaults, and SigmaOS-only identity (`GPL-3.0-or-later`).
+- **Testing & CI/CD:** Deterministic unit + `tests/` CLI integration tests following Arrange-Act-Assert (AAA) and FIRST, including failure-path tests.
 
 
 ### 3.3 Build & Test Commands
